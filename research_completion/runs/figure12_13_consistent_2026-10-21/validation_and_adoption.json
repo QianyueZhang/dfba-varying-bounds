@@ -1,0 +1,170 @@
+{
+  "adopted_method": "Direct KKT amount integration, independently checked against a separate concentration-balance implementation at different integration tolerances",
+  "verification_checks": [
+    "Finite nonnegative output states",
+    "Strictly increasing time ending at14h",
+    "Analytic volume identity",
+    "Concentration-times-volume amount identities",
+    "Glucose inventory no greater than initial inventory plus feed",
+    "Positive sampled slacks",
+    "Nonnegative LP objective gaps within2nmu",
+    "Independent concentration/amount agreement",
+    "Sampled KKT and equality residuals"
+  ],
+  "comparison": {
+    "batch": {
+      "concentration_vs_amount_max_abs": {
+        "biomass_g_L": 1.6799310454729266e-05,
+        "glucose_g_L": 1.4894386008990068e-06,
+        "ethanol_g_L": 1.0066693700849783e-07,
+        "biomass_g": 8.399655227364633e-05,
+        "glucose_g": 7.447193002718677e-06,
+        "ethanol_g": 5.033346823779539e-07
+      },
+      "concentration_vs_amount_terminal_abs": {
+        "biomass_g_L": 1.60056412745746e-06,
+        "glucose_g_L": 2.6267285270714993e-10,
+        "ethanol_g_L": 1.0066674871467285e-07,
+        "biomass_g": 8.002820639063657e-06,
+        "glucose_g": 1.31336426369838e-09,
+        "ethanol_g": 5.03333740908829e-07
+      },
+      "adopted_terminal": [
+        6.346311527477804,
+        0.0002729700540887633,
+        5.938883505095747,
+        31.731557637389017,
+        0.0013648502704438166,
+        29.694417525478734
+      ],
+      "direct_events": [
+        {
+          "time_h": 8.217636604942285,
+          "glucose_g_L": 7.499999999999997,
+          "previous_floor": 10.0,
+          "next_floor": 5
+        },
+        {
+          "time_h": 9.568868742992814,
+          "glucose_g_L": 2.000000000000002,
+          "previous_floor": 5.0,
+          "next_floor": 0
+        }
+      ],
+      "concentration_events": [
+        {
+          "time_h": 8.2176365168935,
+          "glucose_g_L": 7.5,
+          "previous_floor": 10.0,
+          "next_floor": 5
+        },
+        {
+          "time_h": 9.568868770459872,
+          "glucose_g_L": 1.9999999999999996,
+          "previous_floor": 5.0,
+          "next_floor": 0
+        }
+      ],
+      "maximum_concentration_equality_residual": 1.3284150721339372e-12,
+      "maximum_concentration_primal_dual_residual": 3.6302336238504577e-12,
+      "minimum_concentration_slack": 8.690131365186297e-09,
+      "maximum_direct_equality_residual": 1.268228275780658e-12,
+      "maximum_direct_primal_dual_residual": 3.630233648454118e-12,
+      "maximum_LP_gap": 1.0368754156858673e-05
+    },
+    "fed_batch": {
+      "concentration_vs_amount_max_abs": {
+        "biomass_g_L": 6.846185298670093e-06,
+        "glucose_g_L": 1.3718282574348706e-06,
+        "ethanol_g_L": 1.315223059350501e-07,
+        "biomass_g": 7.575042241114716e-05,
+        "glucose_g": 1.5244215413545703e-05,
+        "ethanol_g": 1.4161128660816757e-06
+      },
+      "concentration_vs_amount_terminal_abs": {
+        "biomass_g_L": 5.949837309060513e-06,
+        "glucose_g_L": 5.813053904901722e-07,
+        "ethanol_g_L": 1.1800816501761346e-07,
+        "biomass_g": 7.139804770872615e-05,
+        "glucose_g": 6.975664685882066e-06,
+        "ethanol_g": 1.416097987316789e-06
+      },
+      "adopted_terminal": [
+        6.574785187279414,
+        0.4872943171715207,
+        5.3616647618629445,
+        78.89742224735296,
+        5.847531806058249,
+        64.33997714235534
+      ],
+      "direct_events": [
+        {
+          "time_h": 9.706221806594826,
+          "glucose_g_L": 7.4999999999999964,
+          "previous_floor": 10.0,
+          "next_floor": 5
+        },
+        {
+          "time_h": 11.484908075349129,
+          "glucose_g_L": 2.0000000000000018,
+          "previous_floor": 5.0,
+          "next_floor": 0
+        }
+      ],
+      "concentration_events": [
+        {
+          "time_h": 9.706221750522984,
+          "glucose_g_L": 7.499999999999999,
+          "previous_floor": 10.0,
+          "next_floor": 5
+        },
+        {
+          "time_h": 11.484907869593727,
+          "glucose_g_L": 1.9999999999999996,
+          "previous_floor": 5.0,
+          "next_floor": 0
+        }
+      ],
+      "maximum_concentration_equality_residual": 1.2970682091865148e-12,
+      "maximum_concentration_primal_dual_residual": 4.441915628163012e-12,
+      "minimum_concentration_slack": 8.690131365191802e-09,
+      "maximum_direct_equality_residual": 2.294531987429532e-12,
+      "maximum_direct_primal_dual_residual": 4.441972005843838e-12,
+      "maximum_LP_gap": 1.037126821057388e-05
+    }
+  },
+  "artifacts": [
+    {
+      "path": "research_completion/runs/figure12_13_consistent_2026-10-21/batch_concentration_trajectory.csv",
+      "sha256": "5f9fd8a82a80cf7166b450d31c70bb16ac13db44b84605ae5ba653b643ab49f7"
+    },
+    {
+      "path": "research_completion/runs/figure12_13_consistent_2026-10-21/batch_direct_trajectory.csv",
+      "sha256": "9e74e6848595f2da1da877a99e87a7af49c4bfcdefd6f19b1ad5e2d67eae7e9c"
+    },
+    {
+      "path": "research_completion/runs/figure12_13_consistent_2026-10-21/fed_batch_concentration_trajectory.csv",
+      "sha256": "6974d6cad698308c310bf367e1fff91f7c77fe1dfa27174a57dc1f15917e9fa5"
+    },
+    {
+      "path": "research_completion/runs/figure12_13_consistent_2026-10-21/fed_batch_direct_trajectory.csv",
+      "sha256": "97d0ca4b911069f930be81f3f21c09d37dec8cb500606a5b7322466b20b11e7a"
+    },
+    {
+      "path": "research_completion/figures/figure12_13_consistent_2026-10-21/figure_12.png",
+      "sha256": "f1852c91b788c6c479ab4b1e1ebe193fb194a1b77e4a69c6ec5252dada3dc79c"
+    },
+    {
+      "path": "research_completion/figures/figure12_13_consistent_2026-10-21/figure_12.svg",
+      "sha256": "865bfc7492a6450b9e9de77f832172d4e8a940379e598619c468ff50d4f6cbc1"
+    },
+    {
+      "path": "research_completion/figures/figure12_13_consistent_2026-10-21/figure_13.png",
+      "sha256": "694362d9eaecbb475feaf852052e9dc0da470b731ecf9319494944edd7f13fa0"
+    },
+    {
+      "path": "research_completion/figures/figure12_13_consistent_2026-10-21/figure_13.svg",
+      "sha256": "cb1eb7a0b19f8f4bac733d91705ffe3d544ba30fae97cc631c3425ec0512ac62"
+    }
+  ]
+}
