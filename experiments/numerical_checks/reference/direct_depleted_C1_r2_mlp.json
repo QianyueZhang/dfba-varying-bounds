@@ -1,0 +1,314 @@
+{
+  "schema_version": 1,
+  "status": "completed",
+  "condition_id": 0,
+  "method": "mlp",
+  "seed": 3101,
+  "controls_L_h": [
+    0.0024904279018654234,
+    0.06010455743556922,
+    0.19998866399333873,
+    0.18777127096459417,
+    0.19964507970464032,
+    1.707430909745971e-15,
+    7.141811672739561e-16
+  ],
+  "initial_V_XSC_XKP_S": [
+    0.5,
+    0.0008659012832982381,
+    0.0011340987167017618,
+    18.653308873272927
+  ],
+  "target_ratio": 2.0,
+  "settings": {
+    "horizon_h": 14.0,
+    "inlet_glucose_g_L": 100.0,
+    "feed_bounds_L_h": [
+      0.0,
+      0.2
+    ],
+    "volume_cap_L": 1.8,
+    "volume_acceptance_tolerance_L": 1e-08,
+    "ratio_log_tolerance": 0.009950330853168092,
+    "optimization_log_tolerance": 0.009,
+    "state_negative_tolerance": 1e-08,
+    "boundary_ramp_g_L": 1e-05,
+    "epsilon": 1e-06,
+    "mu": 1e-06,
+    "rtol": 5e-08,
+    "atol": 5e-11,
+    "max_step_h": 0.25,
+    "KKT_tolerance": 1e-11
+  },
+  "numerical_formulation": {
+    "integrated_state": [
+      "M_SC_gDW",
+      "M_KP_gDW",
+      "VS_g"
+    ],
+    "volume": "analytic piecewise-linear volume; control changes exactly at interval boundaries",
+    "glucose_flux_to_mass_factor": 0.18,
+    "depletion_convention": "rates times min(1,max(S,0)/boundary_ramp_g_L); KKT evaluated at max(S,0)",
+    "trajectory_sampling": "all accepted DOP853 step endpoints plus initial state",
+    "atol_applies_to": "amounts, not concentrations"
+  },
+  "terminal": [
+    1.8000000000000205,
+    31.189418344674355,
+    15.735194275902955,
+    3.430150801502126e-08
+  ],
+  "terminal_names": [
+    "V_L",
+    "X_SC_gDW_L",
+    "X_KP_gDW_L",
+    "S_g_L"
+  ],
+  "terminal_amounts": [
+    56.14095302041448,
+    28.32334969662564,
+    6.174271442703897e-08
+  ],
+  "terminal_biomass_gDW": 84.46430271704011,
+  "terminal_ratio_SC_KP": 1.9821438361544834,
+  "terminal_log_ratio": 0.6841790044928383,
+  "target_log_ratio": 0.6931471805599453,
+  "signed_log_ratio_target_error": -0.008968176067106981,
+  "absolute_log_ratio_target_error": 0.008968176067106981,
+  "nominal_feasible": true,
+  "constraint_checks": {
+    "ratio_nominal_pass": true,
+    "ratio_nominal_log_margin": 0.000982154786061111,
+    "ratio_optimization_pass": true,
+    "ratio_optimization_log_margin": 3.182393289301831e-05,
+    "volume_pass": true,
+    "volume_strict_pass": false,
+    "volume_margin_L": -2.042810365310288e-14,
+    "volume_acceptance_margin_L": 9.999979571896347e-09,
+    "feed_bounds_pass": true,
+    "feed_lower_margin_L_h": 7.141811672739561e-16,
+    "feed_upper_margin_L_h": 1.1336006661283315e-05,
+    "accepted_state_nonnegative_within_tolerance": true,
+    "accepted_minstate_margin": 4.4301508015021266e-08,
+    "minimum_accepted_concentrations_SC_KP_S": [
+      0.0008659012832982381,
+      0.0011340987167017618,
+      3.430150801502126e-08
+    ],
+    "minimum_accepted_amounts_SC_KP_S": [
+      0.00043295064164911907,
+      0.0005670493583508809,
+      6.174271442703897e-08
+    ],
+    "minimum_rhs_stage_concentrations_SC_KP_S": [
+      0.0008659012832982381,
+      0.0011340987167017618,
+      -6.92422736486303e-06
+    ],
+    "minimum_rhs_stage_amounts_SC_KP_S": [
+      0.00043295064164911907,
+      0.0005670493583508809,
+      -1.2463609256753594e-05
+    ],
+    "rhs_stage_nonnegative_within_tolerance": false,
+    "volume_analytic_L": 1.8000000000000205,
+    "terminal_volume_analytic_error_L": 0.0,
+    "minimum_volume_L": 0.5,
+    "maximum_volume_L": 1.8000000000000205,
+    "rhs_stage_minimum_volume_L": 0.5,
+    "rhs_stage_maximum_volume_L": 1.8000000000000205,
+    "primal_dual_stopping_and_strict_slack_pass": true
+  },
+  "effective_rates": {
+    "rows": [
+      "SC",
+      "KP"
+    ],
+    "columns": [
+      "growth_h_inverse",
+      "glucose_flux_mmol_gDW_h"
+    ],
+    "minimum_over_rhs_stages": [
+      [
+        -8.478050824432979e-07,
+        -11.714308650012018
+      ],
+      [
+        -1.983746363192646e-07,
+        -5.966540479727225
+      ]
+    ],
+    "maximum_over_rhs_stages": [
+      [
+        1.1082515485988318,
+        -0.0
+      ],
+      [
+        0.9366500358850717,
+        -0.0
+      ]
+    ]
+  },
+  "KKT_diagnostics": {
+    "backend_label": "same original finite-barrier primal_dual.solve at every RHS evaluation",
+    "independent_backend": false,
+    "source_files": [
+      {
+        "path": "research_completion/scripts/flux_model.py",
+        "sha256": "c1e0547014f9d193115f739d1963264acca69e02b79dbd9a39c01253e44ac54f"
+      },
+      {
+        "path": "research_completion/scripts/primal_dual.py",
+        "sha256": "004ff0cb19944f8372f1408f6258276f2585b60e861c367fca32b70cb42a9994"
+      }
+    ],
+    "model_provenance": [
+      {
+        "processed_matrix": "data/models/yeast_control/SC_Model.mat",
+        "sha256": "6712c7af12964a8e0ba919eee24c49fbbdb1d18392c28a275a3bd9e452d2bc2f",
+        "raw_bounds_source": "data/models/yeast_control/SCerevisiae_Data.mat",
+        "shape": [
+          2127,
+          3493
+        ],
+        "epsilon": 1e-06,
+        "glucose_index_1based": 2665,
+        "biomass_index_1based": 2985,
+        "ethanol_policy": "No forced production for non-interacting control benchmark",
+        "raw_bounds_sha256": "e69b562f34cae97d676513d57175f4642559ee629b32bb1a5839177dd943acbd"
+      },
+      {
+        "processed_matrix": "data/models/yeast_control/KP_Model.mat",
+        "sha256": "2c628806275e664f1e2853b5f7434f331c1929bd4a3e07773149a332315cf440",
+        "raw_bounds_source": "data/models/yeast_control/KPhaffii_Data.mat",
+        "shape": [
+          1146,
+          1474
+        ],
+        "epsilon": 1e-06,
+        "glucose_index_1based": 114,
+        "biomass_index_1based": 89,
+        "ethanol_policy": "No forced production for non-interacting control benchmark",
+        "raw_bounds_sha256": "f53fc287c5e3269472bd07fac93bca5fd0fb387f8537cd0dc0ba8c3e1d390911"
+      }
+    ],
+    "KKT_solve_attempts": 2596,
+    "KKT_successful_solves": 2596,
+    "cold_retries_after_failed_warm_start": 0,
+    "failed_attempts": [],
+    "KKT_solve_seconds": 595.5297442204173,
+    "model_load_seconds": 0.07141245799721219,
+    "species": {
+      "SC": {
+        "successful_solves": 1298,
+        "newton_steps": 2435,
+        "max_equality_residual": 3.0648655661036502e-12,
+        "max_stationarity_residual": 9.319280277442221e-05,
+        "max_primal_dual_residual": 9.995452387531896e-12,
+        "minimum_slack": 2.891707659769774e-08,
+        "growth_min": -8.537169122442203e-07,
+        "growth_max": 1.1082515485988318,
+        "glucose_flux_min": -11.714308650012018,
+        "glucose_flux_max": -8.929205336115234e-07,
+        "solve_seconds": 496.6543354031455
+      },
+      "KP": {
+        "successful_solves": 1298,
+        "newton_steps": 2099,
+        "max_equality_residual": 3.91939098906037e-12,
+        "max_stationarity_residual": 5.2253866514140324e-05,
+        "max_primal_dual_residual": 9.831034829128386e-12,
+        "minimum_slack": 7.21113217579073e-08,
+        "growth_min": -8.958926517660881e-07,
+        "growth_max": 0.9366500358850717,
+        "glucose_flux_min": -5.966540479727225,
+        "glucose_flux_max": -8.132550275575028e-07,
+        "solve_seconds": 98.87540881727182
+      }
+    },
+    "max_equality_residual": 3.91939098906037e-12,
+    "max_stationarity_residual": 9.319280277442221e-05,
+    "max_primal_dual_residual": 9.995452387531896e-12,
+    "minimum_slack": 2.891707659769774e-08,
+    "tolerance_interpretation": "KKT_tolerance is the stopping tolerance on the maximum primal-dual, equality, and complementarity residual. Explicit barrier stationarity is separately recomputed and may be larger near narrow bounds; it is not asserted to meet that tolerance."
+  },
+  "rhs_evaluations": 1298,
+  "rhs_seconds": 595.5713696780003,
+  "integration_seconds": 595.5888970829983,
+  "wall_seconds": 595.6609337499976,
+  "segments": [
+    {
+      "interval_index": 0,
+      "time_start_h": 0.0,
+      "time_end_h": 2.0,
+      "feed_L_h": 0.0024904279018654234,
+      "rhs_evaluations": 110,
+      "accepted_steps": 9,
+      "seconds": 45.26837429200532
+    },
+    {
+      "interval_index": 1,
+      "time_start_h": 2.0,
+      "time_end_h": 4.0,
+      "feed_L_h": 0.06010455743556922,
+      "rhs_evaluations": 110,
+      "accepted_steps": 9,
+      "seconds": 46.13530720899871
+    },
+    {
+      "interval_index": 2,
+      "time_start_h": 4.0,
+      "time_end_h": 6.0,
+      "feed_L_h": 0.19998866399333873,
+      "rhs_evaluations": 110,
+      "accepted_steps": 9,
+      "seconds": 44.106193375002476
+    },
+    {
+      "interval_index": 3,
+      "time_start_h": 6.0,
+      "time_end_h": 8.0,
+      "feed_L_h": 0.18777127096459417,
+      "rhs_evaluations": 110,
+      "accepted_steps": 9,
+      "seconds": 32.65091416699579
+    },
+    {
+      "interval_index": 4,
+      "time_start_h": 8.0,
+      "time_end_h": 10.0,
+      "feed_L_h": 0.19964507970464032,
+      "rhs_evaluations": 110,
+      "accepted_steps": 9,
+      "seconds": 27.97252291699988
+    },
+    {
+      "interval_index": 5,
+      "time_start_h": 10.0,
+      "time_end_h": 12.0,
+      "feed_L_h": 1.707430909745971e-15,
+      "rhs_evaluations": 614,
+      "accepted_steps": 36,
+      "seconds": 347.3236470420088
+    },
+    {
+      "interval_index": 6,
+      "time_start_h": 12.0,
+      "time_end_h": 14.0,
+      "feed_L_h": 7.141811672739561e-16,
+      "rhs_evaluations": 134,
+      "accepted_steps": 10,
+      "seconds": 52.13118275000306
+    }
+  ],
+  "environment": {
+    "python": "3.11.5 (v3.11.5:cce6ba91b3, Aug 24 2023, 10:50:31) [Clang 13.0.0 (clang-1300.0.29.30)]",
+    "numpy": "2.2.2",
+    "scipy": "1.15.1",
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "interpretation": "Direct trajectory verification under the same finite-barrier model used for interpolation. Nominal feasibility uses accepted-state minima and reported tolerances; all RHS-stage minima are also exposed. This is not an independent biological validation or proof of optimality.",
+  "input_sha256": "f636ec038b72fe5fe55ba78ca1622b0482040f2541fcad3273adf4fc4eee3cea",
+  "trajectory_sha256": "07d545a849701fb9abeadf3c76ae77c3c16176e2250e633a85969de175b4d566",
+  "policy_source": "experiments/constrained_control/reference/results/policies/condition_0_target_2_seed_3101_mlp.json"
+}
